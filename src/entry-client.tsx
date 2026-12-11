@@ -9,5 +9,5 @@ import './styles.css'
 const language = window.location.pathname.startsWith('/pt') ? 'pt' : 'en'
 const element = <React.StrictMode><I18nextProvider i18n={createI18n(language)}><BrowserRouter><App /></BrowserRouter></I18nextProvider></React.StrictMode>
 const root = document.getElementById('root')!
-if (root.hasChildNodes()) hydrateRoot(root, element)
+if (root.childElementCount) hydrateRoot(root, element)
 else createRoot(root).render(element)
